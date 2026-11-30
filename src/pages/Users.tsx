@@ -68,8 +68,10 @@ export default function UsersPage() {
           <button className="btn" onClick={() => users.refetch()}><RefreshCw />刷新</button>
           <button className="btn primary" disabled={!canWrite} onClick={() => setEditor({ isNew: true, username: '', displayName: '', role: 'viewer', status: 'active', password: '' })}><Plus />新增用户</button>
         </div>} />
-      {msg.view}
-      <section className="panel"><State loading={users.isLoading} error={users.error} empty={!users.data?.length}><DataTable columns={columns} rows={users.data || []} rowKey={r => r.id} /></State></section>
+      <div className="page-body fit">
+        {msg.view}
+        <section className="panel fill"><State loading={users.isLoading} error={users.error} empty={!users.data?.length}><DataTable columns={columns} rows={users.data || []} rowKey={r => r.id} /></State></section>
+      </div>
       {editor && (
         <Modal title={editor.isNew ? '新增用户' : `编辑 ${editor.username}`} onClose={() => setEditor(null)} onSubmit={save} busy={busy} submitLabel={editor.isNew ? '创建用户' : '保存'}>
           <div className="form-grid">

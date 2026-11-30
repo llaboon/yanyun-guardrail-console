@@ -66,8 +66,10 @@ export default function Strategies() {
     <>
       <Header title="DAG 策略" desc="在画布中编排节点、路由和能力配置；发布时自动创建新版本并原子升级，生效最多约 2 分钟。"
         action={<button className="btn" onClick={() => dags.refetch()}><RefreshCw />刷新</button>} />
-      {msg.view}
-      <div className="panel"><State loading={dags.isLoading} error={dags.error}><DataTable columns={columns} rows={dags.data || []} rowKey={r => r.id} /></State></div>
+      <div className="page-body fit">
+        {msg.view}
+        <div className="panel fill"><State loading={dags.isLoading} error={dags.error}><DataTable columns={columns} rows={dags.data || []} rowKey={r => r.id} /></State></div>
+      </div>
       {editor && <DagEditor strategy={editor} functions={functions.data || []} canWrite={canWrite} busy={busy === 'save'} onClose={() => setEditor(null)} onSave={save} />}
       {history && <VersionSheet {...history} onClose={() => setHistory(null)} />}
     </>

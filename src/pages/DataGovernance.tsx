@@ -210,7 +210,8 @@ export default function DataGovernance() {
   return (
     <>
       <Header title="数据治理" desc="管理关键词检测、红线问答与平台运行字典；后端没有全量分页接口，只能按词、完整问题或 Key 搜索。" />
-      <section className="panel governance">
+      <div className="page-body fit">
+      <section className="panel governance fill">
         <div className="tabs" role="tablist">
           <button className={tab === 'sensitive' ? 'active' : ''} onClick={() => setTab('sensitive')}><Shield />敏感词</button>
           <button className={tab === 'redline' ? 'active' : ''} onClick={() => setTab('redline')}><BookOpen />红线知识</button>
@@ -220,6 +221,7 @@ export default function DataGovernance() {
         {tab === 'redline' && <RedlineTab />}
         {tab === 'dict' && <DictionariesTab />}
       </section>
+      </div>
     </>
   );
 }

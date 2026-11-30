@@ -73,11 +73,12 @@ export function TrendChart({ data, height = 220, color = CHART_COLOR, unit = '�
           {data.map((d, i) => (i % labelEvery === 0 || i === last) && (
             <text key={d.dimension} x={x(i)} y={height - 8} className="viz-tick" textAnchor={i === 0 ? 'start' : i === last ? 'end' : 'middle'}>{shortDay(d.dimension)}</text>
           ))}
-          {area && <path d={area} fill={`url(#${gradId})`} />}
-          {line && <path d={line} fill="none" stroke={color} strokeWidth={2.5} strokeLinejoin="round" strokeLinecap="round" />}
+          {area && <path d={area} fill={`url(#${gradId})`} className="viz-area" />}
+          {/* pathLength=1 让描线动画与折线实际长度无关 */}
+          {line && <path d={line} fill="none" stroke={color} strokeWidth={2.5} strokeLinejoin="round" strokeLinecap="round" pathLength={1} className="viz-line" />}
           {shown != null && <line x1={x(shown)} x2={x(shown)} y1={margin.top} y2={margin.top + plotH} className="viz-cross" />}
           {last >= 0 && (
-            <g>
+            <g className="viz-marker">
               <circle cx={x(last)} cy={y(data[last].count)} r={6} fill="var(--viz-surface)" />
               <circle cx={x(last)} cy={y(data[last].count)} r={4} fill={color} />
               <text x={x(last) - 8} y={y(data[last].count) - 10} className="viz-value" textAnchor="end">{fmtCount(data[last].count)}</text>

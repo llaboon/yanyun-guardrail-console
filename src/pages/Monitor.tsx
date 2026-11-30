@@ -127,13 +127,15 @@ export default function Monitor() {
   return (
     <>
       <Header title="运行监控" desc="实时查看 Runtime 检测流量，并检索 Langfuse 全链路追踪。" />
-      <section className="panel governance">
+      <div className="page-body fit">
+      <section className="panel governance fill">
         <div className="tabs" role="tablist">
           <button className={tab === 'live' ? 'active' : ''} onClick={() => setTab('live')}><Activity />实时检测流</button>
           <button className={tab === 'traces' ? 'active' : ''} onClick={() => setTab('traces')}><Link2 />Langfuse 追踪</button>
         </div>
         {tab === 'live' ? <LiveMonitor /> : <LangfuseTraces />}
       </section>
+      </div>
     </>
   );
 }

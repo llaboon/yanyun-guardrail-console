@@ -101,6 +101,7 @@ export default function RiskEvents() {
           <option value="">全部处置</option>{['INTERCEPT', 'REDIRECT', 'REPLACE'].map(key => <option key={key} value={key}>{STRATEGY_LABELS[key]}</option>)}
         </select>
       </div>
+      <div className="page-body">
       <State loading={stats.isLoading} error={stats.error}>
         <section className={`metrics ${refetching ? 'dim' : ''}`}>
           <Metric label="风险事件" value={fmtCount(total)} hint={peak && peak.count > 0 ? `峰值 ${peak.dimension.slice(5)}：${fmtCount(peak.count)} 件` : '所选范围内暂无事件'} />
@@ -141,6 +142,7 @@ export default function RiskEvents() {
           <button className="link" disabled={page >= totalPages || events.isFetching} onClick={() => setPage(page + 1)}>下一页</button>
         </div>
       </section>
+      </div>
     </>
   );
 }

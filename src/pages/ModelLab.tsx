@@ -118,6 +118,7 @@ export default function ModelLab() {
     <>
       <Header title="模型实验室" desc="调用自研/调优安全模型（OTTER · DataShield · DT-Guard · 多模态）的统一检测 API，查看决策、风险分数与推理链路。"
         action={<button className="btn" onClick={loadHealth}><RefreshCw />刷新模型状态</button>} />
+      <div className="page-body">
       <section className="metrics">
         {Object.entries(MODELS).map(([key, item]) => {
           const state = health?.models?.[key];
@@ -160,6 +161,7 @@ export default function ModelLab() {
         </div>
       </section>
       {healthError ? <State error={healthError} /> : null}
+      </div>
     </>
   );
 }

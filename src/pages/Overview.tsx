@@ -38,6 +38,7 @@ export default function Overview() {
   return (
     <>
       <Header title="系统总览" desc="指标来自 Admin 配置和 Runtime 健康检查；风险趋势来自风险事件记录。" action={<button className="btn" onClick={refresh}><RefreshCw />刷新</button>} />
+      <div className="page-body fit">
       <State loading={loading} error={businesses.error || functions.error || dags.error}>
         <section className="metrics">
           <Metric label="在线业务" value={fmtCount(businesses.data?.length)} />
@@ -49,7 +50,7 @@ export default function Overview() {
           table={{ columns: ['日期', '风险事件数'], rows: trend.map(item => [item.dimension, item.count]) }}>
           {stats.error ? <div className="state error-state"><AlertTriangle /><b>{String((stats.error as Error).message)}</b></div> : <TrendChart data={trend} height={200} />}
         </ChartCard>
-        <section className="grid two">
+        <section className="grid two fill">
           <div className="panel">
             <h2>服务与能力发现</h2>
             {services.map(([name, status, ok]) => <div className="service-row" key={name}><span><Activity />{name}</span><Pill ok={ok}>{ok ? status : (status === '由能力配置发现' ? '未发现在线配置' : status)}</Pill></div>)}
@@ -61,6 +62,7 @@ export default function Overview() {
           </div>
         </section>
       </State>
+      </div>
     </>
   );
 }

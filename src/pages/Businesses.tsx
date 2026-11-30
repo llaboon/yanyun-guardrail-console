@@ -122,8 +122,10 @@ export default function Businesses() {
           <button className="btn" onClick={() => businesses.refetch()}><RefreshCw />刷新</button>
           <button className="btn primary" disabled={!canWrite} onClick={openNew}><Plus />新建业务</button>
         </div>} />
-      {msg.view}
-      <div className="panel"><State loading={businesses.isLoading} error={businesses.error}><DataTable columns={columns} rows={businesses.data || []} rowKey={r => r.id} /></State></div>
+      <div className="page-body fit">
+        {msg.view}
+        <div className="panel fill"><State loading={businesses.isLoading} error={businesses.error}><DataTable columns={columns} rows={businesses.data || []} rowKey={r => r.id} /></State></div>
+      </div>
       {editor && (
         <Modal title={editor.isNew ? '新建业务' : `编辑 ${editor.name}`} onClose={() => setEditor(null)} onSubmit={save} busy={busy === 'save'} submitLabel={editor.isNew ? '创建并上线' : '创建新版本并发布'}>
           <div className="form-grid">

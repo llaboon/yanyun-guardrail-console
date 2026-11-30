@@ -43,6 +43,7 @@ export default function Diagnostics() {
   return (
     <>
       <Header title="配置诊断" desc="检查业务与能力的引用关系，查看 Runtime 拿到的配置快照，并导入导出 DAG YAML。" />
+      <div className="page-body">
       <section className="grid two diagnostics-grid">
         <div className="panel">
           <div className="panel-title"><div><h2>配置关系</h2><p>基于当前在线 DAG 解析双向依赖。</p></div><Link2 /></div>
@@ -70,6 +71,7 @@ export default function Diagnostics() {
       {error && <div className="alert error">{error}</div>}
       {busy && <div className="state"><LoaderCircle className="spin" />正在查询配置</div>}
       {result != null && <pre className="result-block">{typeof result === 'string' ? result : JSON.stringify(result, null, 2)}</pre>}
+      </div>
     </>
   );
 }

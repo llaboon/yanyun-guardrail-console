@@ -100,6 +100,7 @@ export default function AiPage() {
   return (
     <>
       <Header title="AI 交互" desc="在线试运行当前在线业务的真实 DAG，查看处置方式、风险码和分级审核详情。" />
+      <div className="page-body">
       <section className="panel test-panel">
         <div className="panel-title"><div><h2>在线检测</h2><p>支持 sync 和 free_taxi 两种响应模式；可附加图片、音频、视频（最多 {MAX_ATTACHMENTS} 个）。</p></div><Zap /></div>
         <form onSubmit={run}>
@@ -143,6 +144,7 @@ export default function AiPage() {
         })}
       </section>
       <div className="notice panel"><AlertTriangle /><div><p>裁判理由、第一层原始输出等只用于内部排查，不要展示给终端用户。附件只随本次请求发送，控制台不保存文件。</p></div></div>
+      </div>
     </>
   );
 }

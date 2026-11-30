@@ -139,8 +139,10 @@ export default function Abilities() {
           <button className="btn" onClick={() => functions.refetch()}><RefreshCw />刷新</button>
           <button className="btn primary" disabled={!canWrite} onClick={openNew}><Plus />注册能力</button>
         </div>} />
-      {msg.view}
-      <div className="panel"><State loading={functions.isLoading} error={functions.error}><DataTable columns={columns} rows={functions.data || []} rowKey={r => r.id} /></State></div>
+      <div className="page-body fit">
+        {msg.view}
+        <div className="panel fill"><State loading={functions.isLoading} error={functions.error}><DataTable columns={columns} rows={functions.data || []} rowKey={r => r.id} /></State></div>
+      </div>
       {editor && (
         <Modal title={editor.isNew ? '注册安全能力' : `编辑 ${editor.name}`} onClose={() => setEditor(null)} onSubmit={save} busy={busy === 'save'} submitLabel={editor.isNew ? '注册并上线' : '发布新版本'}>
           <div className="form-grid">
