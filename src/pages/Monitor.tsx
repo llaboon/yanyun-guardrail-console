@@ -61,7 +61,7 @@ function LiveMonitor() {
   );
 }
 
-function LangfuseTraces() {
+function ObservabilityTraces() {
   const { credentials } = useAuth();
   const [filters, setFilters] = useState({ name: '', sessionId: '', userId: '' });
   const [page, setPage] = useState(1);
@@ -99,7 +99,7 @@ function LangfuseTraces() {
   ];
   return (
     <>
-      <div className="sub-head"><div><h2>Langfuse 追踪</h2><p>经管理服务转发查询 Langfuse 全链路追踪；需在 safety-admin 配置 LANGFUSE_HOST / LANGFUSE_PUBLIC_KEY / LANGFUSE_SECRET_KEY。</p></div></div>
+      <div className="sub-head"><div><h2>可观测性追踪</h2><p>经管理服务转发查询全链路追踪；需在 safety-admin 配置 LANGFUSE_HOST / LANGFUSE_PUBLIC_KEY / LANGFUSE_SECRET_KEY。</p></div></div>
       <form className="search-bar" onSubmit={e => { e.preventDefault(); load(1); }}>
         <input value={filters.name} onChange={e => setFilters({ ...filters, name: e.target.value })} placeholder="Trace 名称（可选）" />
         <input value={filters.sessionId} onChange={e => setFilters({ ...filters, sessionId: e.target.value })} placeholder="Session ID（可选）" />
@@ -107,14 +107,14 @@ function LangfuseTraces() {
         <button className="btn" disabled={busy}>{busy ? <LoaderCircle className="spin" /> : <Search />}查询</button>
       </form>
       {error && <div className="alert error">{error}</div>}
-      <DataTable columns={columns} rows={rows} rowKey={r => r.id} empty="暂无追踪数据；请确认 Langfuse 已配置且有流量上报" />
+      <DataTable columns={columns} rows={rows} rowKey={r => r.id} empty="暂无追踪数据；请确认可观测性服务已配置且有流量上报" />
       <div className="button-row">
         <button className="btn" disabled={busy || page <= 1} onClick={() => load(page - 1)}>上一页</button>
         <span className="pager-info">第 {page} 页{totalPages ? ` / 共 ${totalPages} 页` : ''}</span>
         <button className="btn" disabled={busy || (totalPages ? page >= totalPages : rows.length < 20)} onClick={() => load(page + 1)}>下一页</button>
       </div>
       {detail && (
-        <Sheet eyebrow="Langfuse Trace" title={detail.title} onClose={() => setDetail(null)}>
+        <Sheet eyebrow="追踪详情" title={detail.title} onClose={() => setDetail(null)}>
           <State loading={detail.loading} error={detail.error}><pre className="result-block">{JSON.stringify(detail.data, null, 2)}</pre></State>
         </Sheet>
       )}
@@ -126,14 +126,14 @@ export default function Monitor() {
   const [tab, setTab] = useState<'live' | 'traces'>('live');
   return (
     <>
-      <Header title="运行监控" desc="实时查看 Runtime 检测流量，并检索 Langfuse 全链路追踪。" />
+      <Header title="运行监控" desc="实时查看 Runtime 检测流量，并检索全链路可观测性追踪。" />
       <div className="page-body fit">
       <section className="panel governance fill">
         <div className="tabs" role="tablist">
           <button className={tab === 'live' ? 'active' : ''} onClick={() => setTab('live')}><Activity />实时检测流</button>
-          <button className={tab === 'traces' ? 'active' : ''} onClick={() => setTab('traces')}><Link2 />Langfuse 追踪</button>
+          <button className={tab === 'traces' ? 'active' : ''} onClick={() => setTab('traces')}><Link2 />可观测性追踪</button>
         </div>
-        {tab === 'live' ? <LiveMonitor /> : <LangfuseTraces />}
+        {tab === 'live' ? <LiveMonitor /> : <ObservabilityTraces />}
       </section>
       </div>
     </>

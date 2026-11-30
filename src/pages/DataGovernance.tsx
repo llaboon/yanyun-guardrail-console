@@ -50,7 +50,7 @@ function SensitiveWordsTab() {
     { key: 'action', title: '操作', render: r => <div className="row-actions">
       <button className="link" disabled={!canWrite} title={canWrite ? undefined : VIEWER_HINT} onClick={() => setEditor({ ...r })}>编辑</button>
       {r.status !== 'online' && <button className="link" disabled={!canWrite || busy} onClick={() => upgrade(r)}>设为当前</button>}
-      <button className="link danger" disabled={!canWrite || busy} onClick={() => toggle(r)}>{r.status === 'online' ? '下线' : '上线'}</button>
+      <button className={r.status === 'online' ? 'link danger' : 'link'} disabled={!canWrite || busy} onClick={() => toggle(r)}>{r.status === 'online' ? '下线' : '上线'}</button>
     </div> },
   ];
   const set = (patch: Partial<SensitiveWord>) => setEditor(editor ? { ...editor, ...patch } : editor);
@@ -121,7 +121,7 @@ function RedlineTab() {
     { key: 'status', title: '状态', render: r => <Pill ok={r.status === 'online'}>{r.status}</Pill> },
     { key: 'action', title: '操作', render: r => <div className="row-actions">
       <button className="link" disabled={!canWrite} title={canWrite ? undefined : VIEWER_HINT} onClick={() => setEditor({ ...r })}>编辑</button>
-      <button className="link danger" disabled={!canWrite || busy} onClick={() => toggle(r)}>{r.status === 'online' ? '下线' : '上线'}</button>
+      <button className={r.status === 'online' ? 'link danger' : 'link'} disabled={!canWrite || busy} onClick={() => toggle(r)}>{r.status === 'online' ? '下线' : '上线'}</button>
     </div> },
   ];
   const set = (patch: Partial<RedlineKnowledge>) => setEditor(editor ? { ...editor, ...patch } : editor);
@@ -183,7 +183,7 @@ function DictionariesTab() {
     { key: 'status', title: '状态', render: r => <Pill ok={r.status === 'online'}>{r.status}</Pill> },
     { key: 'action', title: '操作', render: r => <div className="row-actions">
       <button className="link" disabled={!canWrite} title={canWrite ? undefined : VIEWER_HINT} onClick={() => setEditor({ key: r.key, desc: r.desc || '', valueText: pretty(r.valueObj ?? parseJsonValue(r.value)) })}>新版本</button>
-      <button className="link danger" disabled={!canWrite || busy} onClick={() => toggle(r)}>{r.status === 'online' ? '下线' : '上线'}</button>
+      <button className={r.status === 'online' ? 'link danger' : 'link'} disabled={!canWrite || busy} onClick={() => toggle(r)}>{r.status === 'online' ? '下线' : '上线'}</button>
     </div> },
   ];
   return (

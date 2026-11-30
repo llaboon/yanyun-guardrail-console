@@ -46,7 +46,7 @@ export default function Overview() {
           <Metric label="在线 DAG" value={fmtCount(dags.data?.length)} />
           <Metric label="近 7 天风险事件" value={stats.isLoading ? '-' : fmtCount(weekTotal)} hint={<Link to="/risk">查看风险报表</Link>} />
         </section>
-        <ChartCard title="近 7 天风险事件趋势" desc="按天统计风险码非 0 的检测结果（北京时间）。" dim={stats.isFetching && !stats.isLoading}
+        <ChartCard title="近 7 天风险事件趋势" desc="按天统计风险码非 0 的检测结果（北京时间）。" dim={stats.isFetching && !stats.isLoading} tableMaxHeight={200}
           table={{ columns: ['日期', '风险事件数'], rows: trend.map(item => [item.dimension, item.count]) }}>
           {stats.error ? <div className="state error-state"><AlertTriangle /><b>{String((stats.error as Error).message)}</b></div> : <TrendChart data={trend} height={200} />}
         </ChartCard>

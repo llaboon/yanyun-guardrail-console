@@ -53,7 +53,8 @@ export default function UsersPage() {
   const columns: Column<ConsoleUser>[] = [
     { key: 'username', title: '用户名' },
     { key: 'displayName', title: '显示名称' },
-    { key: 'role', title: '角色', render: r => <Pill ok={r.role === 'admin'}>{r.role === 'admin' ? '管理员' : '只读访客'}</Pill> },
+    // 角色是分类不是状态：用中性灰，绿 / 橙留给启用 / 停用
+    { key: 'role', title: '角色', render: r => <span className="pill neutral">{r.role === 'admin' ? '管理员' : '只读访客'}</span> },
     { key: 'status', title: '状态', render: r => <Pill ok={r.status === 'active'}>{r.status === 'active' ? '启用' : '停用'}</Pill> },
     { key: 'lastLoginTime', title: '最近登录', render: r => r.lastLoginTime || '-' },
     { key: 'action', title: '操作', render: r => <div className="row-actions">

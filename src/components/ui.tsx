@@ -22,7 +22,7 @@ export function Header({ title, desc, action }: { title: string; desc?: ReactNod
   return (
     <header className="page-head">
       <div>
-        <div className="crumb">{BRAND} <ChevronRight /> 控制面{DEMO_MODE && <span className="pill info">在线演示 · 示例数据</span>}</div>
+        <div className="crumb">{BRAND} <ChevronRight /> 控制面{DEMO_MODE && <span className="pill neutral">在线演示 · 示例数据</span>}</div>
         <h1>{title}</h1>
         {desc && <p>{desc}</p>}
       </div>

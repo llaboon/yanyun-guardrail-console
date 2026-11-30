@@ -53,9 +53,10 @@ export function BarList({ data, maxRows = 8, unit = '件', empty = '暂无数据
   );
 }
 
-/** 图表卡片：标题 + 图表 / 数据表切换。数据表是图表的无障碍等价视图。 */
-export function ChartCard({ title, desc, table, legend, children, dim }: {
+/** 图表卡片：标题 + 图表 / 数据表切换。数据表是图表的无障碍等价视图，高度受限、在卡片内滚动。 */
+export function ChartCard({ title, desc, table, legend, children, dim, tableMaxHeight = 240 }: {
   title: string; desc?: ReactNode; table: { columns: string[]; rows: (string | number)[][] }; legend?: ReactNode; children: ReactNode; dim?: boolean;
+  tableMaxHeight?: number;
 }) {
   const [mode, setMode] = useState<'chart' | 'table'>('chart');
   return (
@@ -69,7 +70,7 @@ export function ChartCard({ title, desc, table, legend, children, dim }: {
       </div>
       {legend && mode === 'chart' && <div className="viz-legend">{legend}</div>}
       {mode === 'chart' ? children : (
-        <div className="table-wrap compact">
+        <div className="table-wrap compact" style={{ maxHeight: tableMaxHeight }}>
           <table>
             <thead><tr>{table.columns.map(col => <th key={col}>{col}</th>)}</tr></thead>
             <tbody>

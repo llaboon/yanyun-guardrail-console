@@ -109,7 +109,7 @@ export default function RiskEvents() {
           <Metric label="智能纠偏" value={fmtCount(countOf('REDIRECT'))} hint="边界样本或低置信结论" />
           <Metric label="红线代答" value={fmtCount(countOf('REPLACE'))} />
         </section>
-        <ChartCard title="风险事件趋势" desc="按天统计（北京时间）；左右方向键可逐日查看。" dim={refetching}
+        <ChartCard title="风险事件趋势" desc="按天统计（北京时间）；左右方向键可逐日查看。" dim={refetching} tableMaxHeight={240}
           table={{ columns: ['日期', '风险事件数'], rows: trend.map(item => [item.dimension, item.count]) }}>
           <TrendChart data={trend} height={240} />
         </ChartCard>
